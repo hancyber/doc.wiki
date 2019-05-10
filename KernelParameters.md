@@ -1,4 +1,4 @@
-## Kernel Parameters ( *about network...* ) 
+## Kernel Parameters ( *about network / and so on...* ) 
 ###### based on *ubuntu 18.04*
 -------------------------------------------------------
 
@@ -19,12 +19,14 @@
     $ sysctl -w net.ipv4.tcp_max_tw_buckets="1800000"
     $ sysctl -w net.ipv4.tcp_timestamps="1"
     $ sysctl -w net.ipv4.tcp_tw_reuse="1"
+    $ sysctl -w vm.max_map_count="262144"
+    $ sysctl -w vm.swappiness="0"
     $ ulimit -SHn 65535
     ```
 
 * ### edit file
 
-    \- /etc/sysctl.conf
+    \- /etc/sysctl.conf ( application *"sysctl -p"* )
     ```vim
     net.ipv4.tcp_window_scaling=1
     net.core.rmem_default=253952
@@ -40,6 +42,8 @@
     net.ipv4.tcp_max_tw_buckets=1800000
     net.ipv4.tcp_timestamps=1
     net.ipv4.tcp_tw_reuse=1
+    vm.max_map_count=262144    #for elasticsearch
+    vm.swappiness=0
     ```
 
     \- /etc/security/limits.conf
